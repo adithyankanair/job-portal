@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block navbar %}
+    {% if user.user_type == 'seeker' %}
+        {% include "seeker_nav_footer.html" %}
+    {% elif user.user_type == 'employer' %}
+        {% include "employer_nav_footer.html" %}
+    {% elif user.user_type == 'admin' %}
+        {% include "admin_nav_footer.html" %}
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 700px;border-radius: 12px;">
+        <div class="card-body row g-3">
+            <h3 class="text-center p-3 m-3">Notifications</h3>
+            {% if not notification_count %}
+                <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5">
+                    <h5 class="text-center">No New Notifications</h5>
+                </div>
+            {% elif notification_count %}
+                <table class="table align-middle text-center">
+                    <thead>
+                        <th>Message</th>
+                        <th>Link</th>
+                        <th>Action</th>
+                    </thead>
+                    <tbody>
+                        {% for notification in notifications %}
+                            {% if not notification.is_read %}
+                                <tr>
+                                    <td><h6>{{notification.message}}</h6></td>
+                                    <td>
+                                        {% if notification.n_arg and notification.n_url %}
+                                            <a href="{% url notification.n_url  notification.n_arg %}"><i class="fa-solid fa-mail-forward"></i></a>
+                                        {% elif notification.n_url %}
+                                            <a href="{% url notification.n_url  %}"><i class="fa-solid fa-mail-forward"></i></a>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-outline-success btn-sm mx-1" href="{% url 'mark_as_read' notification.id %}">mark as read</a>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'seeker_nav_footer.html' %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+        <div class="card shadow-lg border-0 w-100" style="max-width: 700px;border-radius: 12px;">
+            <div class="card-body ">
+                <h3>Complete profile</h3>
+                <form action="{% url 'complete_sprofile' %}" method="POST" class="row g-3" enctype="multipart/form-data">
+                    {%  csrf_token %}
+                    <div class="col-md-5">
+                        <label>Date of Birth</label>
+                        <input type="date" name="dob" class="form-control" required>
+                    </div>
+                    <div class="col-md-5">
+                        <label>Highest qualification</label>
+                        <input type="text" placeholder="Highest qualification" name="hq" class="form-control" required>
+                    </div>
+                    <div class="col-md-5">
+                        <label>Experience</label>
+                        <input type="text" placeholder="Experience" name="exp" class="form-control" required>
+                    </div>
+                    <div class="col-md-5">
+                        <label>Resume</label>
+                        <input type="file" name="resume" class="form-control" required>
+                    </div>
+                    <div class="w-100">
+                        <button type="submit" class="btn btn-outline-primary mx-auto d-block">Save Details</button>
+                    </div>
+                </form>
+</div>
+</div>
+</div>
+
+{% endblock %}

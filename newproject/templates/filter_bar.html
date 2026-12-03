@@ -1,0 +1,49 @@
+{% block filter %}
+<form method="GET" class="container my-3">
+    <div class="row g-2 rounded-4 p-1 justify-content-center" style="background: rgba(0,0,0, 0.1)">
+
+        <!-- Job Title Search -->
+        <div class="col-md-2">
+            <input type="text" name="title" placeholder="Search job title..."
+                   value="{{ request.GET.title }}"
+                   class="form-control">
+        </div>
+
+        <!-- Location -->
+        <div class="col-md-2">
+            <input type="text" name="location" placeholder="Location"
+                   value="{{ request.GET.location }}"
+                   class="form-control">
+        </div>
+
+        <!-- Job Type -->
+        <div class="col-md-2">
+            <select name="type" class="form-select">
+                <option value="">Job Type</option>
+                <option value="full-time" {% if request.GET.type == "full-time" %}selected{% endif %}>Full Time</option>
+                <option value="part-time" {% if request.GET.type == "part-time" %}selected{% endif %}>Part Time</option>
+                <option value="intership" {% if request.GET.type == "intership" %}selected{% endif %}>Internship</option>
+                <option value="contract" {% if request.GET.type == "contract" %}selected{% endif %}>Contract</option>
+            </select>
+        </div>
+
+        <!-- Posting Time -->
+        <div class="col-md-1 justify-content-center">
+            <select name="posted" class="form-select">
+                <option value="">Posted</option>
+                <option value="1" {% if request.GET.posted == "1" %}selected{% endif %}>Last 24 Hours</option>
+                <option value="7" {% if request.GET.posted == "7" %}selected{% endif %}>Last 7 Days</option>
+                <option value="30" {% if request.GET.posted == "30" %}selected{% endif %}>Last 30 Days</option>
+            </select>
+        </div>
+
+        <!-- Filter Button -->
+        <div class="col-md-2 d-flex justify-content-start">
+            <button class="btn btn-success btn-sm mx-2" type="submit"><i class="fa fa-filter" ></i></button>
+            <a href="{% url 'seeker_db' %}" class="btn btn-danger btn-sm"><i class="fa fa-times"></i></a>
+        </div>
+
+    </div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'seeker_nav_footer.html' %}
+{% block extra_css %}
+
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 700px; border-radius: 12px;">
+        
+        <div class="card-header redbg text-white text-center fw-semibold" 
+             style="border-radius: 12px 12px 0 0;">
+            Your Applications
+        </div>
+
+        <div class="card-body">
+            
+            {% if any_job %}
+            <div class="table-responsive">
+                <div class="d-flex justify-content-end mb-1">
+                <form method="GET" class="d-flex align-items-center gap-2">
+                    <select name="status" class="form-select form-select-sm" style="width: 100px;">
+                        <option value="">All</option>
+                        <option value="pending" {% if status == "pending" %}selected{% endif %}>Pending</option>
+                        <option value="accepted" {% if status == "accepted" %}selected{% endif %}>Accepted</option>
+                        <option value="rejected" {% if status == "rejected" %}selected{% endif %}>Rejected</option>
+                        <option value="viewed" {% if status == "viewed" %}selected{% endif %}>Viewed</option>
+                        <option value="profile-visited" {% if status == "profile-visited" %}selected{% endif %}>Profile Visited</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">⇅</button>
+                    <a href="{% url 'applied_jobs' %}" 
+                       class="btn btn-sm btn-outline-secondary"
+                       title="Clear Filter"><i class="fa fa-close" ></i></a>
+                </form>
+            </div>
+                <table class="table table-bordered table-hover text-center align-middle">
+                    <thead class="table-light align-middle">
+    <tr>
+        <th class="text-center">Job Title</th>
+        <th class="text-center">Applied Date</th>
+        <th class="fw-bold">Application Status</th>
+        <th class="text-center">Job Status</th>
+    </tr>
+                    </thead>
+                    <tbody>
+                        {% if jobs %}
+                        {% for job in jobs %}
+                        <tr>
+                            <td class="fw-semibold">{{ job.job.title }}</td>
+                            <td>{{ job.applied_at|date:"F d, Y" }}</td>
+                            <td>
+                                <span class="badge bg-info text-dark px-3 py-2">
+                                    {{ job.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-success px-3 py-2">
+                                    {{ job.job.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <td colspan="4"><div class="alert alert-info border d-flex flex-column 
+                        border-primary align-items-center mt-4">
+                            <h5 class="text-center mb-3">No Job found with this status
+            </div>
+                        {% endif %}
+                        </td>
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="alert alert-info border d-flex flex-column 
+                        border-primary align-items-center mt-4">
+                <h5 class="text-center mb-3">You have not applied for any jobs yet</h5>
+                <a href="{% url 'seeker_db' %}" class="btn btn-outline-primary">
+                    Apply Now
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

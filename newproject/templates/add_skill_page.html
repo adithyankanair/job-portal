@@ -1,0 +1,47 @@
+{% extends 'employer_nav_footer.html' %} 
+{% block content %}
+<div class="container mt-5 pb-3" style="max-width: 700px">
+  <div class="card-header text-white fw-semibold py-3 mb-3 d-flex justify-content-between align-items-center"
+       style="
+          background: linear-gradient(90deg, #0d47a1, #1976d2);
+          border-radius: 14px 14px 0 0;
+       ">
+       <a href="{% url 'new_job_page' %}" class="btn btn-outline-light btn-sm ms-3">New Job</a>
+    <h4 class="mx-auto d-block">Add New Skill</h4>
+  </div>
+
+  <div class="card-body shadow-lg">
+
+    <!-- Skill List -->
+     
+    <div class="d-flex flex-wrap gap-2 mb-4 ms-5">
+        {% for skill in skills %}
+        <a  href="{% url 'delete_skill' skill.id %}">
+        <span class="badge bg-primary rounded-pill px-3 py-2">
+            {{ skill.name }}
+        </span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Form -->
+    <form action="{% url 'add_skill' %}" method="POST" class="w-100 px-4">
+      {% csrf_token %}
+      
+      <div class="form-group mb-4">
+          <label for="skill" class="fw-semibold">Skill Name</label>
+          <input type="text" name="skill" id="skill"
+                 placeholder="Enter skill"
+                 class="form-control mt-1" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">
+          Add
+      </button>
+    </form>
+
+  </div>
+</div>
+
+
+{% endblock %}

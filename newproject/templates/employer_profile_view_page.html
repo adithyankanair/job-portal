@@ -1,0 +1,137 @@
+{% extends 'admin_nav_footer.html' %}
+{% block extra_css %}
+
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center mt-2 mb-5">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 700px; border-radius: 12px;">
+        <div class="card-body">
+
+            {% if viewer.user_type == 'admin' %}
+            <!-- Top Admin Action Buttons -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="btn-group" role="group">
+
+                    {% if user.status == 1 %}
+                        <a class="btn btn-outline-danger" href="{% url 'block_seeker' user.id %}">
+                            <i class="fa fa-ban"></i>
+                        </a>
+                    {% endif %}
+
+                    {% if user.status == 3 %}
+                        <a class="btn btn-outline-info" href="{% url 'unblock_seeker' user.id %}">
+                            <i class="fa fa-ban"></i>
+                        </a>
+                    {% endif %}
+
+                    
+
+                    {% if user.status == 1 %}
+                        {% if not user.is_verified %}
+                            <a class="btn btn-outline-success" href="{% url 'verify_user' user.id %}">
+                                <i class="fa fa-circle-check"></i>
+                            </a>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if user.status == 2 %}
+                        <button class="btn btn-outline-info" disabled><i class="fa fa-times"></i></button>
+                    {% endif %}
+                        
+
+                    <a class="btn btn-outline-danger" href="{% url 'delete_seeker' user.id %}">
+                        <i class="fa fa-trash"></i>
+                    </a>
+
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="row g-4">
+                <!-- Profile Left -->
+                <div class="col-md-6 d-flex flex-column align-items-start">
+                    {% if user.image %}
+                    <img src="{{ user.image.url }}" alt="profile-pic"
+                         class="shadow-sm mb-3"
+                         style="width:100px; height:100px; object-fit:cover; border-radius: 16px;">
+                    {% endif %}
+
+                    <h5 class="fw-semibold mb-1">
+                        {{ user.first_name }} {{ user.last_name }}
+                        {% if user.is_verified %}
+                            <i class="fa fa-circle-check text-success"></i>
+                        {% endif %}
+                    </h5>
+
+                    <p class="mb-1"><strong><i class="fa fa-envelope"></i>:</strong> {{ user.email }}</p>
+                    <p class="mb-1"><strong><i class="fa fa-phone"></i>:</strong> {{ user.phone }}</p>
+
+                    {% if user.address %}
+                    <p class="mb-0"><strong>Address:</strong> {{ user.address }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Employer Info Right -->
+                <div class="col-md-6">
+                    {% if employer %}
+                        <p><img src="{{ employer.company_logo.url }}" style="width:100px;"></p>
+                        <p><strong>Company:</strong> {{ employer.company }}</p>
+                        <p><strong>Website:</strong> {{ employer.company_website }}</p>
+                        <p><strong>Address:</strong> {{ employer.address }}</p>
+                    {% else %}
+                        <div class="alert alert-info text-center">Profile yet to complete</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h6 class="fw-semibold fs-4 text-center mb-3">Jobs Posted</h6>
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped text-center align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Posted By</th>
+                            <th>Posted Date</th>
+                            <th>Status</th>
+                            <th>Applicants</th>
+                        </tr>
+                </thead>
+
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'view_this_job' job.id %}"
+                               class="text-decoration-none fw-semibold">{{ job.title }}</a>
+                        </td>
+                        <td>{{ job.employer.user.username }}</td>
+                        <td>{{ job.created_at|date:"M d, Y" }}</td>
+                        <td>{{ job.status }}</td>
+                        <td>
+                            {% if job.applicant_count > 0 %}
+                                <a href="{% url 'applied_seekers' job.id %}">
+                                    <i class="fa fa-users"></i>
+                                </a>
+                                {% endif %}
+                                {{ job.applicant_count|default:0 }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+            {% if not jobs %}
+                <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-4">
+                    <h5 class="text-center">No Jobs Found</h5>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

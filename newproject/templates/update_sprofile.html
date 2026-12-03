@@ -1,0 +1,102 @@
+{% extends 'seeker_nav_footer.html' %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center mb-5">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 700px; border-radius: 12px;">
+        <div class="card-body">
+            <h4 class="fw-semibold mb-4 text-primary">Update Details</h4>
+
+            <form action="{% url 'update_sprofile' %}" method="POST" class="row g-3" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- First Name -->
+                <div class="col-md-6">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="fname" class="form-control"
+                        required value="{{ user.first_name }}">
+                </div>
+
+                <!-- Last Name -->
+                <div class="col-md-6">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="lname" class="form-control"
+                        required value="{{ user.last_name }}">
+                </div>
+
+                <!-- Username -->
+                <div class="col-md-6">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="uname" class="form-control"
+                        required value="{{ user.username }}">
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="mail" class="form-control"
+                        required value="{{ user.email }}">
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="no" class="form-control"
+                        required value="{{ user.phone }}">
+                </div>
+
+                <!-- Qualification -->
+                <div class="col-md-6">
+                    <label class="form-label">Highest Qualification</label>
+                    <input type="text" name="hq" class="form-control"
+                        required value="{{ seeker.hq }}">
+                </div>
+
+                <!-- Experience -->
+                <div class="col-md-6">
+                    <label class="form-label">Experience</label>
+                    <input type="text" name="exp" class="form-control"
+                        required value="{{ seeker.exp }}">
+                </div>
+
+                <!-- Profile Image -->
+                <div class="col-md-6">
+                    <label class="form-label">Profile Picture</label>
+                    {% if user.image %}
+                        <div class="mb-2">
+                            <img src="{{ user.image.url }}" alt="profile-pic"
+                                 style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                        </div>
+                    {% endif %}
+                    <input type="file" name="img" class="form-control">
+                </div>
+
+                <!-- DOB -->
+                <div class="col-md-6">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="dob" class="form-control"
+                        required value="{{ seeker.dob|date:'Y-m-d' }}">
+                </div>
+
+                <!-- Resume -->
+                <div class="col-md-6">
+                    {% if seeker.resume %}
+                    <label class="form-label">Update Resume</label>
+                    {% else %}
+                        <label class="form-label">Upload Resume</label>
+                    {% endif %}
+                    <input type="file" name="resume" class="form-control">
+                </div>
+
+                <!-- Submit -->
+                <div class="col-md-12 mt-3">
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        Update Details
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

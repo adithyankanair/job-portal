@@ -1,0 +1,82 @@
+{% extends 'seeker_nav_footer.html' %} 
+{%block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+  <div class="card shadow-lg border-0 w-100" style="border-radius: 12px">
+    <div class="card-body row g-3">
+        {% if request.user.status == 3 %}
+            <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5">
+                <h5 class="text-center">You have blocked by admin</h5>
+            </div>
+        {% else %}
+          {% include 'filter_bar.html' %} 
+          {% block filter %} 
+          {%endblock %}
+          {% if jobs %} 
+          {% for job in jobs %}
+            <div class="col-md-4">
+              <div class="card shadow-sm border-0 h-100 p-3">
+                <div class="row g-3">
+                  <!-- Job Details -->
+                  <div class="col-md d-flex flex-column">
+                    <h5 class="fw-bold"><a class="text-decoration-none" href="{%  url 'view_this_job' job.id %}">
+                      {{ job.title }}</a>
+                      <span class="badge bg-success mt-auto rounded-pill">{{ job.status }}</span>
+                    </h5>
+                    <p class="fw-semibold">
+                      <a class="text-decoration-none" href="{% url 'view_company_page' job.employer.id %}" >{{job.employer.company}}</a>
+                      {% if job.employer.user.is_verified %}
+                            <i class="fa fa-circle-check text-success"></i>
+                        {% endif %}
+                    </p>
+                    <p class="text-muted small mb-1">{{ job.description }}</p>
+                    <p class="mb-1"><strong>Type:</strong> {{ job.job_type }}</p>
+                    <p class="mb-1">
+                      <strong>Salary:</strong> ₹{{ job.salary_min }} - ₹{{job.salary_max }}
+                    </p>
+                    <p class="mb-1"><strong>Location:</strong> {{ job.location }}</p>
+                    <p class="mb-1">
+                      <strong>Experience:</strong> {{ job.experience_req }}
+                    </p>
+                    <p class="mb-1">
+                      <strong>Deadline:</strong> {{ job.deadline|date:"F d, Y" }}
+                    </p>
+                    <div class="col-12 text-center my-3">
+                      {% if request.user.profile_status == 1 %}
+                      <a class="btn btn-outline-success px-5" href="{% url 'apply_job' job.id %}">
+                          Apply
+                      </a>
+                      {% else %}
+                      <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5">
+                        <h5 class="text-center">Complete profile to apply for jobs</h5>
+                        <a href="{% url 'seeker_profile'  %}" class="btn btn-outline-primary">Complete profile</a>
+                      </div>
+                      {% endif %}
+                    </div>
+            </div>
+
+            <!-- Employer Details -->
+
+            <!-- Apply Button -->
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% elif not jobs %}
+<div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5">
+        <h5 class="text-center">No jobs found</h5>
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block extra_js %}
+<script>
+  document.getElementById("typeSelect").addEventListener("change", function () {
+    if (this.value) {
+      window.location.href = "?type=" + this.value;
+    }
+  });
+</script>
+{% endblock %}

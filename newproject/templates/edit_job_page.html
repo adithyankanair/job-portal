@@ -1,0 +1,86 @@
+{% extends 'employer_nav_footer.html' %}
+{% block extra_css %}
+<style>
+  .btn-check:checked + .skill-badge {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid my-4 d-flex flex-column align-items-center">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 1000px; border-radius: 14px;">
+        <div class="card-header text-white fw-semibold d-flex justify-content-between align-items-center"
+     style="background: linear-gradient(90deg, #0d47a1, #1976d2); border-radius: 14px 14px 0 0;">
+        <h2 class="mx-auto d-block my-2">Edit Job Posting</h2>
+        </div>
+        
+        <form action="{% url 'edit_job' job.id %}" method="POST" class="row g-3 mt-3 mx-3">
+            {% csrf_token %}
+            <div class="col-sm-6">
+                <label>Job title</label>
+                <input type="text" name="jtitle" placeholder="Job title" required class="form-control" value="{{job.title}}">
+            </div>
+            <div class="col-sm-6">
+                <label>Job description</label>
+                <input type="text" name="jdesc" placeholder="Job description" required class="form-control" value="{{job.description}}">
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label>Minimum Salary</label>
+                <input type="text" name="sal-min" placeholder="Minimum salary" required class="form-control" value="{{job.salary_min}}">
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label>Maximum Salary</label>
+                <input type="text" name="sal-max" placeholder="Maximum salary" required class="form-control" value="{{job.salary_max}}">
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label>Location</label>
+                <input type="text" name="location" placeholder="Location" required class="form-control" value="{{job.location}}">
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label>Minimum Experience</label>
+                <input type="text" name="exp" placeholder="Minimum Experience" required class="form-control" value="{{job.experience_req}}">
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label>Last date to apply</label>
+                <input type="date" name="ldate" placeholder="Deadline" required class="form-control" value="{{job.deadline|date:'Y-m-d'}}">
+            </div>
+            
+            <div class="col-sm-6 col-md-3">
+                <label>Job type</label>
+                <select name="jtype" class="form-control">
+                    <option disabled>--Select Type--</option>
+                    <option value="full-time" {% if job.job_type == 'full-time' %}selected{% endif %}>Full Time</option>
+                    <option value="part-time" {% if job.job_type == 'part-time' %}selected{% endif %}>Part Time</option>
+                    <option value="intership" {% if job.job_type == 'internship' %}selected{% endif %}>Intership</option>
+                    <option value="contract" {% if job.job_type == 'contract' %}selected{% endif %}>Contract</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <label>Required skills</label>
+<div class="d-flex flex-wrap gap-2">
+  {% for skill in skills %}
+      <input 
+        type="checkbox" 
+        class="btn-check" 
+        id="skill{{skill.id}}" 
+        name="skills" 
+        value="{{skill.id}}"
+        {% if skill in job.skills.all %}checked{% endif %}
+      />
+      <label class="btn btn-outline-primary btn-sm skill-badge" for="skill{{skill.id}}">
+        {{ skill.name }}
+      </label>
+  {% endfor %}
+</div>
+      </div>
+      <div class="col-sm-6 col-md-3 my-auto">
+        <a class="btn btn-primary btn-sm" href="{% url 'add_skill_page' %}">Add new skill</a>
+      </div>
+            <button type="submit" class="btn btn-outline-primary col-md-6 mx-auto d-block mb-3">Update Job</button>
+        </form>
+        </div>
+        </div>
+        </div>
+{% endblock %}

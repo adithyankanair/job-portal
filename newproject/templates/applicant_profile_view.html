@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block navbar %}
+    {% if request.user.user_type == 'seeker' %}
+        {% include "seeker_nav_footer.html" %}
+    {% elif request.user.user_type == 'employer' %}
+        {% include "employer_nav_footer.html" %}
+    {% elif request.user.user_type == 'admin' %}
+        {% include "admin_nav_footer.html" %}
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center mt-2 mb-5">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 750px; border-radius: 16px;">
+        <div class="card-body">
+            <div class="row g-4">
+                {% if seeker.user.status == 3 %}
+                <div class="alert alert-info text-center">
+                            user has been blocked by admin
+                        </div>
+                {% else %}
+                {% if request.user.user_type == 'employer' or request.user.user_type == 'admin' %}
+                <div class="col-md-6 d-flex flex-column align-items-start">
+
+                    {% if seeker.user.image %}
+                    <img src="{{ seeker.user.image.url }}" alt="profile-pic"
+                         class="shadow-sm mb-3"
+                         style="width:100px; height:100px; object-fit:cover; border-radius: 16px;">
+                    {% endif %}
+
+                    <h5 class="fw-semibold mb-1">
+                        {{ seeker.user.first_name }} {{ seeker.user.last_name }}
+                        {% if seeker.user.is_verified %}
+                            <i class="fa fa-circle-check text-success"></i>
+                        {% endif %}
+                    </h5>
+
+                    <p class="mb-1"><strong><i class="fa fa-envelope"></i>:</strong> {{ seeker.user.email }}</p>
+                    <p class="mb-1"><strong><i class="fa fa-phone"></i>:</strong> {{ seeker.user.phone }}</p>
+
+                    {% if seeker.user.address %}
+                    <p class="mb-0"><strong>Address:</strong> {{ seeker.user.address }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+                <!-- Right Column: Seeker Info -->
+                <div class="col-md-6">
+
+                    {% if seeker %}
+                        <p><strong>Date of Birth:</strong> {{ seeker.dob }}</p>
+                        <p><strong>Education:</strong> {{ seeker.hq }}</p>
+                        <p><strong>Experience:</strong> {{ seeker.exp }}</p>
+
+                        {% if seeker.resume %}
+                            <p><strong>Resume:</strong>
+                            <button class="btn btn-outline-danger" onclick="window.open('{{ seeker.resume.url }}', '_blank')">
+                            Download CV
+                            </button></p>
+                        {% else %}
+                            <p class="text-muted">No resume uploaded</p>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="alert alert-info text-center">
+                            Profile yet to complete
+                        </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            
+            </div>
+            </div>
+            </div>
+            
+{% endblock %}

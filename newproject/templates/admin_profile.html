@@ -1,0 +1,47 @@
+{% extends 'admin_nav_footer.html' %}
+{% load static %}
+{% block extra_css %}
+
+{% endblock %}
+{% block content %}
+
+<div class="container-fluid py-4 d-flex flex-column align-items-center mb-5">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 750px; border-radius: 14px;">
+        
+        <!-- Header -->
+        <div class="card-header  fw-semibold py-3 bg-green"
+             style="border-radius: 14px 14px 0 0;">
+            <h4 class="m-0 text-center text-white fw-semibold">Admin Profile</h4>
+        </div>
+
+        <div class="card-body row g-4">
+
+            <!-- LEFT: User Info -->
+            <div class="col-md d-flex flex-column align-items-center ">
+                {% if user.image %}
+                    <img src="{{user.image.url}}" alt="profile-pic"
+                         class="img-fluid mb-3"
+                         style="width:100px;height:100px;object-fit:cover;border-radius:16px;">
+                {% else %}
+                    <img src="{% static 'default.jpg' %}" alt="profile-pic"
+                         class="img-fluid mb-3"
+                         style="width:100px;height:100px;object-fit:cover;border-radius:16px;">
+                {% endif %}
+
+                <h5 class="fw-bold">{{user.username}}
+                    {% if employer.user.is_verified %}
+                            <i class="fa fa-circle-check text-success"></i>
+                        {% endif %}
+                </h5>
+
+                <p class="mb-1"><i class="fa fa-envelope text-primary me-2"></i>{{user.email}}</p>
+
+                <div class="d-flex mt-3">
+                            <a class="btn btn-outline-danger" href="{% url 'update_ad_profile_page' %}">
+                                Update Profile
+                            </a>
+                    </div>
+            </div>
+            </div>
+        </div>
+{% endblock %}

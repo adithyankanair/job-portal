@@ -1,0 +1,70 @@
+{% extends 'admin_nav_footer.html' %}
+{% block extra_css %}
+<style>
+    .table {
+        background-color: #fff;
+        border-radius: 10px;
+        overflow:hidden;
+    }
+    thead {
+        font-size: .95rem;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: background-color .2s ease;
+    }
+</style>
+{% endblock %}
+{% block content %}
+    <div class="container-fluid py-4 d-flex flex-column align-items-center">
+        <div class="card shadow-lg border-0 w-100" style="max-width: 900px;border-radius:12px;">
+            <div class="card-body">
+                <h3 class="text-center mb-4 text-success fw-semibold">Manage Seeker</h3>
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover text-center mb-0">
+                        <thead class="table-dark text-white">
+                            <tr>
+                                <th>Name</th>
+                                <th>Block</th>
+                                <th>Approvals</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for usr in users %}
+                            <tr>
+                                <td>{{usr.first_name}} {{usr.last_name}}</td>
+                                <td>
+                                    {% if usr.status == 1 %}
+                                        <a class="btn btn-outline-danger" href="{% url 'block_seeker' usr.id %}"><i class="fa fa-ban"></i></a></td>
+                                    {% endif %}
+                                    {% if usr.status == 3 %}
+                                        <a class="btn btn-outline-info" href="{% url 'unblock_seeker' usr.id %}"><i class="fa fa-ban"></i></a>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if usr.status == 0 %}
+                                        <a class="btn btn-outline-success" href="{% url 'approve_seeker' usr.id %}"><i class="fa fa-check"></i></a>
+                                        <a class="btn btn-outline-danger" href="{% url 'disapprove_seeker' usr.id %}"><i class="fa fa-times"></i></a>
+                                    {% endif %}
+                                    {% if usr.status == 1 %}
+                                        <button type="button" class="btn btn-outline-info" disabled><i class="fa fa-check"></i></button>
+                                    {% endif %}
+                                    {% if usr.status == 2 %}
+                                        <button type="button" class="btn btn-outline-info" disabled><i class="fa fa-times"></i></button>
+                                    {% endif %}
+                                </td>
+                                <td><a class="btn btn-outline-danger" href="{% url 'delete_seeker' usr.id %}"><i class="fa fa-trash" ></i></a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

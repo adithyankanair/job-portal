@@ -1,0 +1,53 @@
+{% extends 'admin_nav_footer.html' %}
+{% block extra_css %}
+<style>
+    .hover-card{
+        transition: transform .2s ease,box-shadow .3s ease;
+    }
+    .hover-card:hover {
+        transform : translateY(-5px);
+        box-shadow: 0 6px 18px rgba(0,0,0,.1);
+    }
+</style>
+{% endblock %}
+
+{% block content%}
+
+<div class="container my-4">
+    <div class="row justify-content-center g-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-4 text-center p-3 hover-card">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold text-secondary">Users</h5>
+                    <h2 class="fw-bold text-dark mb-3">{{ s_count }}</h2>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a class="btn btn-outline-primary" href="{% url 'view_seeker_page' %}">Manage</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-4 text-center p-3 hover-card">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold text-secondary">Employers</h5>
+                    <h2 class="fw-bold text-dark mb-3">{{ e_count }}</h2>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a class="btn btn-outline-primary" href="{% url 'view_employer_page' %}">Manage </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-4 text-center p-3 hover-card">
+                <div class="card-body">
+                    <h5 class="card-title fw-semibold text-secondary">Jobs</h5>
+                    <h2 class="fw-bold text-dark mb-3">{{ j_count}}</h2>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a class="btn btn-outline-primary" href="{% url 'view_jobs' %}">Manage</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

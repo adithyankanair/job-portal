@@ -1,0 +1,109 @@
+{% extends 'employer_nav_footer.html' %}
+{% block extra_css %}
+
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center mb-5">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 750px; border-radius: 14px;">
+        
+        <!-- Header -->
+        <div class="card-header text-white fw-semibold py-3"
+             style="background: linear-gradient(90deg, #0d47a1, #1976d2); border-radius: 14px 14px 0 0;">
+            <h4 class="m-0 text-center">Employer Profile</h4>
+        </div>
+
+        <div class="card-body row g-4">
+
+            <!-- LEFT: User Info -->
+            <div class="col-md-6 text-center text-md-start">
+                {% if user.image %}
+                    <img src="{{employer.user.image.url}}" alt="profile-pic"
+                         class="img-fluid mb-3"
+                         style="width:120px;height:120px;object-fit:cover;border-radius:16px;">
+                {% endif %}
+
+                <h5 class="fw-bold">{{employer.user.username}}
+                    {% if employer.user.is_verified %}
+                            <i class="fa fa-circle-check text-success"></i>
+                        {% endif %}
+                </h5>
+
+                <p class="mb-1"><i class="fa fa-envelope text-primary me-2"></i>{{employer.user.email}}</p>
+                <p class="mb-1"><i class="fa fa-phone text-primary me-2"></i>{{employer.user.phone}}</p>
+            </div>
+
+            <!-- RIGHT: Employer Info -->
+            <div class="col-md-6">
+                    <h6 class="fw-bold text-primary">Company Details</h6>
+
+                    <p class="mb-1"><strong>Name:</strong> {{employer.company}}</p>
+                    <p class="mb-1"><strong>Website:</strong> {{employer.company_website}}</p>
+
+                    {% if employer.company_logo %}
+                    <div class="justify-content-center">
+
+                        <p class="fw-semibold mt-2 mb-1">Company Logo</p>
+                        <img src="{{employer.company_logo.url}}" alt="company logo"
+                        style="width:100px;height: 100px;" class="justify-content-start">
+                    </div>
+                        {% endif %}
+
+                    <p class="mt-3"><strong>Address:</strong> {{employer.address}}</p>
+
+                <!-- Buttons -->
+            </div>
+                <div class="d-flex mt-3">
+                        <a class="btn btn-primary w-100" href="{% url 'update_eprofile_page' %}">
+                            Update Profile
+                        </a>
+                </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="px-3 pb-3">
+            <h6 class="text-center fw-semibold mt-3 fs-5 text-primary">
+                Posted Jobs
+            </h6>
+            {% if jobs %}
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped text-center align-middle table-responsive">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Posted Date</th>
+                            <th>Job Status</th>
+                            <th>Applicant Count</th>
+                        </tr>
+                    </thead>
+                    {% endif %}
+
+                    <tbody>
+                        {% for job in jobs %}
+                        <tr>
+                        <td>
+                            <a href="{% url 'view_this_job' job.id %}" class="text-decoration-none fw-semibold">
+                            {{ job.title }}
+                        </a>
+                        </td>
+                        <td>{{ job.created_at|date:"M d, Y" }}</td>
+                        <td>{{ job.status }}</td>
+                        <td>{{job.applicant_count|default:0}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+            {% if not jobs %}
+            <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5">
+                <h5 class="text-center">No Jobs Found</h5>
+            </div>
+            {% endif %}
+        
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

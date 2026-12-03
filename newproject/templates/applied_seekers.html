@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block navbar %}
+    {% if user.user_type == 'seeker' %}
+        {% include "seeker_nav_footer.html" %}
+    {% elif user.user_type == 'employer' %}
+        {% include "employer_nav_footer.html" %}
+    {% elif user.user_type == 'admin' %}
+        {% include "admin_nav_footer.html" %}
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 750px; border-radius: 12px;">
+        <div class="card-body">
+
+            <h4 class="fw-semibold mb-4 text-center">Applicants</h4>
+
+            {% if applications %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Job</th>
+                            <th>Name</th>
+                            <th>Applied At</th>
+                            <th>Status</th>
+                            {% if request.user.user_type == 'employer' %}
+                            <th>Action</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                        <tr>
+                            
+                            <td>{{application.job.title}}</td>
+                            {% if request.user.user_type == 'admin' %}
+                            <td>
+                                <a href="{% url 'applicant_profile' application.seeker.id application.job.id %}" 
+                                   class="text-decoration-none fw-semibold">
+                                    {{ application.seeker.user.username }}
+                                </a>
+                            </td>
+                            {% else %}
+                            <td>
+                                <a href="{% url 'applicant_profile' application.seeker.id  application.job.id %}" 
+                                   class="text-decoration-none fw-semibold">
+                                    {{ application.seeker.user.username }}
+                                </a>
+                            </td>
+                            {% endif %}
+                            <td>{{ application.applied_at|date:"F d, Y" }}</td>
+                            <td>{{application.status}}</td>
+                            {% if request.user.user_type == 'employer' %}
+                            <td>
+                                {% if application.seeker.user.status == 3 %}
+                                    <button class="btn btn-sm btn-info">Blocked</button>
+                                {% elif application.status == 'accepted' %}
+                                    <button class="btn btn-sm btn-muted px-3" disabled>Accepted</button>
+                                {% elif application.status == 'rejected'  %}
+                                    <button class="btn btn-sm btn-dark px-3" disabled >Rejected</a>
+                                        {% else %}
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a href="{% url 'accept_seeker' application.seeker.id application.job.id %}" class="btn btn-sm btn-success px-3">Accept</a>
+                                            <a href="{% url 'reject_seeker' application.seeker.id application.job.id %}" class="btn btn-sm btn-danger px-3">Reject</a>
+                                        </div>
+                                        {% endif %}
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+            <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-4">
+                <h5 class="text-center mb-2">No applicants for this job</h5>
+                <a href="{% url 'view_posted_jobs' %}" class="btn btn-outline-primary">Go Back</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

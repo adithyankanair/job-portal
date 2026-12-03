@@ -1,0 +1,96 @@
+{% extends 'admin_nav_footer.html' %}
+{% block extra_css %}
+
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+        <div class="card shadow-lg border-0 w-100" style="max-width: 700px;border-radius: 12px;">
+            <div class="card-body row g-3">
+                <h3 class="fw-semibold text-center my-3">Jobs</h3>
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle text-center ">
+                        <thead class="bg-primary text-white">
+        <tr>
+            <th>Job Title</th>
+            <th>Posted By</th>
+            <th>Applicants</th>
+            <th>Job Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td>
+                <a class="fw-semibold text-decoration-none text-primary"
+                   href="{% url 'view_this_job' job.id %}">
+                   {{ job.title }}
+                </a>
+            </td>
+
+            <td class="fw-semibold">
+                {{ job.employer.user.username }}
+                {% if job.employer.user.is_verified %}
+                            <i class="fa fa-circle-check text-success"></i>
+                {% endif %}
+            </td>
+
+            <td>
+                <span class="badge bg-info text-dark px-3 py-2">
+                    {{ job.applicant_count }}
+                </span>
+            </td>
+
+            <td>
+                {% if job.status == 'active' %}
+                <span class="badge bg-success px-3 py-2">Open</span>
+                {% else %}
+                <span class="badge bg-danger px-3 py-2">Closed</span>
+                {% endif %}
+            </td>
+            
+            <td>
+                <div class="d-flex justify-content-around">
+
+                    {% if job.admin_approval == 'pending' %}
+                    <a class="btn btn-sm btn-warning mx-1" href="{% url 'approve_job' job.id %}">
+                        <i class="fa fa-check"></i>
+                    </a>
+                    <a class="btn btn-sm btn-info" href="{% url 'disapprove_job' job.id %}">
+                        <i class="fa fa-close"></i>
+                </a>
+                {% endif %}
+                
+                {% if job.admin_approval == 'approved' %}
+                <button type="button" class="btn btn-sm btn-warning" disabled>
+                    Approved
+                </button>
+                {% endif %}
+                
+                {% if job.admin_approval == 'disapproved' %}
+                <button type="button" class="btn btn-sm btn-info" disabled>
+                    Disapproved
+                </button>
+                {% endif %}
+            </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    {% if not jobs %}
+<td colspan="5">
+    <div class="alert alert-info border text-center mt-4 py-4">
+        <h5 class="fw-semibold">No Jobs Found</h5>
+    </div>
+</td>
+{% endif %}
+</table>
+</div>
+
+</div>
+</div>
+</div>
+
+{% endblock %}

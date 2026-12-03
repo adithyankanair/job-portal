@@ -1,0 +1,107 @@
+{% extends 'employer_nav_footer.html' %}
+{% block extra_css %}
+
+{% endblock %}
+{% block content %}
+{% if request.user.status == 3 %}
+    <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5">
+                <h5 class="text-center">You have been blocked by admin</h5>
+            </div>
+{% else %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 1000px; border-radius: 14px;">
+        <div class="card-header text-white fw-semibold d-flex justify-content-between align-items-center py-3"
+     style="background: linear-gradient(90deg, #0d47a1, #1976d2); border-radius: 14px 14px 0 0;">
+            <h4 class="mx-auto d-block">Your Posted Jobs  ({{job_count}})</h4>
+            <a href="{% url 'new_job_page' %}" class="btn btn-outline-light btn-sm px-3">New Job</a>
+</div>
+
+        <div class="card-body row g-4">
+            {% if not jobs %}
+                <div class="alert alert-info border d-flex flex-column border-primary align-items-center mt-5 py-4 w-100">
+                    <h5 class="text-center mb-3">No Jobs Found</h5>
+                    <a href="{% url 'new_job_page' %}" class="btn btn-primary px-4 rounded-3">
+                        Post New Job
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if jobs %}
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle text-center shadow-sm rounded-3">
+                    <thead class="table-light">
+                        <tr>
+                            <div class="d-flex justify-content-end">
+                                <form method="GET" class="d-flex align-items-center gap-2">
+                                    <select name="posted_date" class="form-select form-select-sm" style="width: 100px;">
+                                        <option value="">Posted</option>
+                                        <option value="7" {% if posted == "7" %}selected{% endif %}>1 week</option>
+                                        <option value="14" {% if posted == "14" %}selected{% endif %}>2 week</option>
+                                        <option value="30" {% if posted == "30" %}selected{% endif %}>1 month</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary mx-1">⇅</button>
+                                    <a href="{% url 'employer_db' %}" 
+                                    class="btn btn-sm btn-outline-secondary"
+                                    title="Clear Filter"><i class="fa fa-close" ></i></a>
+                                </form>
+                            </div>
+                        </tr>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Applicants</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for job in jobs %}
+                        <tr>
+                            <td class="fw-semibold text-start px-4">{{ job.title }}</td>
+                            <td>
+                                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+                                    {{ job.applicant_count }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge 
+                                {% if job.admin_approval == 'approved' %} bg-success 
+                                {% elif job.admin_approval == 'pending' %} bg-warning 
+                                {% else %} bg-danger {% endif %}">
+                                {{ job.admin_approval }}
+                            </span>
+                            </td>
+                            <td class="d-flex gap-2 justify-content-center">
+                                {% if job.status == 'active' %}
+                                <a href="{% url 'edit_job_page' job.id %}" 
+                                class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                <i class="fa fa-pen"></i>
+                                </a>
+                                <a href="{% url 'status_close' job.id %}" 
+                                class="btn btn-sm btn-warning rounded-pill px-3"
+                                onclick="return confirm('Close this job posting?');">
+                                    Close
+                                </a>
+                                {% elif job.status == 'closed' %}
+                                <a class="btn btn-sm btn-secondary rounded-pill px-3">Closed</a>
+                                {% endif %}
+
+                                <a href="{% url 'delete_job' job.id %}" 
+                                class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                onclick="return confirm('Delete this job?');">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+                {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

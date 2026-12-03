@@ -1,0 +1,79 @@
+{% extends 'employer_nav_footer.html' %}
+{% block content %}
+<div class="container-fluid py-4 d-flex flex-column align-items-center mb-5">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 700px; border-radius:12px;">
+        <div class="card-body">
+
+            <h4 class="fw-bold mb-4 text-primary border-bottom pb-2 text-center">Update Your Details</h4>
+
+            <form action="{% url 'update_eprofile' %}" method="POST" class="row g-4" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Username</label>
+                    <input type="text" name="uname" class="form-control" required value="{{employer.user.username}}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" name="mail" class="form-control" required value="{{employer.user.email}}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="no" class="form-control"
+                        required value="{{ employer.user.phone }}">
+                </div>
+                
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Company Name</label>
+                    <input type="text" name="company" class="form-control" required value="{{employer.company}}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Company Website</label>
+                    <input type="text" name="c_url" class="form-control" required value="{{employer.company_website}}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Company Address</label>
+                    <input type="text" name="c_address" class="form-control" required value="{{employer.address}}">
+                </div>
+
+                <!-- Profile image -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Profile Image</label>
+                    {% if employer.user.image %}
+                    <div class="mb-2">
+                        <img src="{{employer.user.image.url}}" alt="profile-pic" style="width:60px;border-radius:6px;">
+                    </div>
+                    {% endif %}
+                    <input type="file" name="img" class="form-control">
+                </div>
+
+                <!-- Company logo -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Company Logo</label>
+                    {% if employer.company_logo %}
+                    <div class="mb-2">
+                        <img src="{{employer.company_logo.url}}" alt="company-logo" style="width:60px;">
+                    </div>
+                    {% endif %}
+                    <input type="file" name="logo" class="form-control">
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        Update Details
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
